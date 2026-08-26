@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sla-tracker-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sla_user
+      POSTGRES_PASSWORD: sla_password
+      POSTGRES_DB: sla_tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - sla_tracker_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sla_user -d sla_tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres_test:
+    image: postgres:16-alpine
+    container_name: sla-tracker-postgres-test
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sla_user
+      POSTGRES_PASSWORD: sla_password
+      POSTGRES_DB: sla_tracker_test
+    ports:
+      - "5433:5432"
+    volumes:
+      - sla_tracker_pgdata_test:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sla_user -d sla_tracker_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sla_tracker_pgdata:
+  sla_tracker_pgdata_test:
