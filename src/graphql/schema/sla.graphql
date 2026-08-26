@@ -1,0 +1,14 @@
+enum SLAState {
+  ON_TRACK
+  AT_RISK
+  BREACHED
+}
+
+type SLAInfo {
+  firstResponseDueAt: String!
+  resolutionDueAt: String!
+  firstResponseState: SLAState!
+  resolutionState: SLAState!
+  firstResponseRemainingMinutes: Int!
+  resolutionRemainingMinutes: Int!
+}
